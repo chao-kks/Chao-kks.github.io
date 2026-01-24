@@ -1,0 +1,144 @@
+/* ====== 高级黑金主题 - 完整优化版 ====== */
+
+/* 第一部分：强制覆盖Butterfly主题的深色模式CSS变量（最高优先级） */
+[data-theme='dark'] {
+    /* ----- 核心文字颜色变量 ----- */
+    --font-color: #D4AF37 !important;          /* 全局正文颜色 - 标准金 */
+    --text-highlight-color: #FFD700 !important; /* 高亮文字 - 亮金 */
+    --white: #D4AF37 !important;               /* 原白色区域 - 改为金色 */
+    --btn-color: #B8860B !important;           /* 按钮文字 - 暗金 */
+    --blockquote-color: #B8860B !important;    /* 引用文字 - 暗金 */
+    --card-meta: #B8860B !important;           /* 元信息（日期、标签） - 暗金 */
+    --light-grey: #D4AF37 !important;          /* 原浅灰色 - 改为金 */
+
+    /* ----- 核心背景颜色变量 ----- */
+    --header-bg-color: linear-gradient(to right, #111111, #000000) !important; /* 【新增】 覆盖首页头部背景 - 关键！ */
+    --global-bg: #000000 !important;           /* 网站全局背景 - 纯黑 */
+    --card-bg: rgba(30, 30, 30, 0.9) !important; /* 卡片背景 - 深灰半透明 */
+    --sidebar-bg: #111111 !important;          /* 侧边栏背景 - 深黑 */
+    --footer-bg: #111111 !important;           /* 【新增】页脚背景 - 与侧边栏一致 */
+    --default-bg-color: transparent !important; /* 【关键】覆盖主题默认蓝色 */
+    --scrollbar-color: #D4AF37 !important;      /* 【关键】滚动条颜色改为金色 */
+    --search-bg: #1a1a1a !important;           /* 搜索框背景 */
+    --btn-bg: #2a2a2a !important;              /* 按钮背景 */
+    --text-bg-hover: rgba(212, 175, 55, 0.15) !important; /* 文字悬停背景 - 金色透明 */
+    --pseudo-hover: #D4AF37 !important;        /* 伪类悬停色 - 金色 */
+
+    /* ----- 边框与装饰变量 ----- */
+    --hr-border: rgba(212, 175, 55, 0.4) !important; /* 分割线 */
+    --card-border-color: rgba(212, 175, 55, 0.2) !important; /* 卡片边框 */
+}
+
+#page-header.full_page {
+    background: linear-gradient(to right, #111111, #000000) !important;
+    background-image: linear-gradient(to right, #111111, #000000) !important;
+}
+
+/* 第二部分：全局基础样式 */
+body {
+    background: var(--global-bg) !important;
+    color: var(--font-color) !important;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* 第三部分：标题层级精修 */
+h1, #site-title, .site-name, .page-title {
+    color: #FFD700 !important;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    font-weight: 700;
+}
+h2, .item-headline, .post-title, #post h2 {
+    color: #D4AF37 !important;
+    border-left: 4px solid #D4AF37 !important;
+    padding-left: 12px !important;
+    font-weight: 600;
+}
+h3, h4, h5, h6 {
+    color: #B8860B !important;
+    font-weight: 500;
+}
+
+/* 第四部分：核心内容区域 */
+.post-content, .card-widget, .recent-post-item, .layout {
+    color: var(--font-color) !important;
+}
+/* 卡片高级效果 */
+.card-widget, 
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+#category-content .card-archive,
+#tag-content .card-tag {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border-color) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(10px) !important; /* 毛玻璃效果 */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+/* 第五部分：链接与交互 */
+a {
+    color: #FFD700 !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+a:hover {
+    color: #fff !important;
+    text-shadow: 0 0 12px #FFD700;
+    text-decoration: underline !important;
+}
+
+/* 第六部分：辅助信息 */
+.post-meta, 
+#footer, 
+.footer-text, 
+time,
+.post-copyright,
+.post-update {
+    color: #B8860B !important;
+    opacity: 0.9;
+}
+#footer a, .post-copyright a {
+    color: #D4AF37 !important;
+}
+
+/* 第七部分：代码块（保持可读性） */
+code, pre, .hljs {
+    background-color: rgba(40, 40, 40, 0.95) !important;
+    color: #f8f8f2 !important;
+    border: 1px solid rgba(212, 175, 55, 0.3) !important;
+    border-radius: 6px;
+}
+
+/* 第八部分：特殊组件覆盖 */
+/* 导航栏 */
+#nav {
+    background-color: rgba(10, 10, 10, 0.95) !important;
+    border-bottom: 2px solid #D4AF37 !important;
+}
+#nav a {
+    color: #FFD700 !important;
+}
+
+/* 分页器 */
+.pagination .page-number,
+.pagination .extend {
+    color: #D4AF37 !important;
+    border: 1px solid rgba(212, 175, 55, 0.3) !important;
+}
+.pagination .page-number.current {
+    background: #D4AF37 !important;
+    color: #000 !important;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+    width: 10px;
+    background: #1a1a1a;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#D4AF37, #B8860B);
+    border-radius: 5px;
+}
